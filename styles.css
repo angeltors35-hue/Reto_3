@@ -1,0 +1,353 @@
+/* Estilos generales */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Estilos para el contenedor del formulario (glassmorphism) */
+#formulario-registro {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Estilos para el título */
+h1 {
+    text-align: center;
+    color: #00d4ff;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #b0b0b0;
+    font-size: 14px;
+    margin: 0 0 30px 0;
+    font-weight: 400;
+}
+
+/* Estilos para grupos de formulario */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Estilos para las etiquetas (labels) */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #e0e0e0;
+    font-size: 16px;
+}
+
+.required {
+    color: #ff6b6b;
+    margin-left: 2px;
+}
+
+.form-hint {
+    font-size: 13px;
+    color: #a0a0a0;
+    margin: 5px 0 0 0;
+    font-style: italic;
+}
+
+.form-counter {
+    font-size: 12px;
+    color: #a0a0a0;
+    margin: 5px 0 0 0;
+}
+
+/* Estilos para los campos de entrada (input) */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 5px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(0, 212, 255, 0.3);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+    outline: none;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Mensajes de error */
+.error-message {
+    display: block;
+    color: #ff6b6b;
+    font-size: 12px;
+    margin-top: -3px;
+    margin-bottom: 15px;
+    min-height: 16px;
+}
+
+/* Estilos para el área de texto (textarea) */
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 5px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+    box-sizing: border-box;
+    resize: vertical;
+    transition: all 0.3s ease;
+}
+
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+textarea:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(0, 212, 255, 0.3);
+}
+
+textarea:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+    outline: none;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Estilos para los checkboxes */
+.intereses {
+    margin-bottom: 25px;
+    padding: 20px;
+    border: 2px solid rgba(0, 212, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.intereses legend {
+    font-weight: 500;
+    color: #e0e0e0;
+    font-size: 16px;
+    padding: 0 10px;
+    margin-bottom: 10px;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 400;
+    color: #e0e0e0;
+    transition: all 0.3s ease;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.checkbox-label:hover {
+    background: rgba(0, 212, 255, 0.1);
+    color: #00d4ff;
+}
+
+.checkbox-label span {
+    margin-left: 8px;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #00d4ff;
+}
+
+/* Estilos para el botón de envío */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #00d4ff, #0099cc);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.5);
+    background: linear-gradient(135deg, #00e5ff, #00aadd);
+}
+
+.btn-submit:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Pie del formulario */
+.form-footer {
+    text-align: center;
+    color: #a0a0a0;
+    font-size: 12px;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+/* Animación de entrada */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Media queries para mobile */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    #formulario-registro {
+        padding: 30px 20px;
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .form-subtitle {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .checkbox-group {
+        flex-direction: column;
+    }
+
+    .btn-submit {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .intereses {
+        padding: 15px;
+    }
+
+    .intereses legend {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    #formulario-registro {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-size: 13px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+        padding: 10px;
+        font-size: 16px;
+    }
+}
