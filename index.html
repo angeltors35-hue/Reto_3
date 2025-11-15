@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario de registro de usuarios con validación y diseño moderno">
+    <title>Registro de Usuario</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main>
+        <form id="formulario-registro" action="#" method="post" novalidate>
+            <h1>Registro de la persona Usuaria</h1>
+            <p class="form-subtitle">Completa los campos obligatorios para registrarte</p>
+            
+            <div class="form-group">
+                <label for="nombre">Nombre: <span class="required" aria-label="requerido">*</span></label>
+                <input 
+                    type="text" 
+                    id="nombre" 
+                    name="nombre" 
+                    required 
+                    minlength="2"
+                    maxlength="50"
+                    placeholder="Ej: Juan"
+                    aria-describedby="nombre-error"
+                    autocomplete="given-name">
+                <span id="nombre-error" class="error-message"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="apellido">Apellido: <span class="required" aria-label="requerido">*</span></label>
+                <input 
+                    type="text" 
+                    id="apellido" 
+                    name="apellido" 
+                    required 
+                    minlength="2"
+                    maxlength="50"
+                    placeholder="Ej: Pérez"
+                    aria-describedby="apellido-error"
+                    autocomplete="family-name">
+                <span id="apellido-error" class="error-message"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Correo Electrónico: <span class="required" aria-label="requerido">*</span></label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required 
+                    placeholder="Ej: usuario@ejemplo.com"
+                    aria-describedby="email-error"
+                    autocomplete="email">
+                <span id="email-error" class="error-message"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Contraseña: <span class="required" aria-label="requerido">*</span></label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    required 
+                    minlength="8"
+                    placeholder="Mínimo 8 caracteres"
+                    aria-describedby="password-error password-hint"
+                    autocomplete="new-password">
+                <p id="password-hint" class="form-hint">Usa mayúsculas, minúsculas, números y símbolos</p>
+                <span id="password-error" class="error-message"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="descripcion">Breve descripción sobre ti:</label>
+                <textarea 
+                    id="descripcion" 
+                    name="descripcion" 
+                    rows="4" 
+                    maxlength="500"
+                    placeholder="Escribe algo sobre ti (máximo 500 caracteres)"
+                    aria-describedby="descripcion-counter"></textarea>
+                <p id="descripcion-counter" class="form-counter"><span id="char-count">0</span>/500</p>
+            </div>
+            
+            <fieldset class="intereses">
+                <legend>Intereses (selecciona uno o más):</legend>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input 
+                            type="checkbox" 
+                            name="intereses" 
+                            value="educación"
+                            aria-label="Interés en Educación">
+                        <span>Educación</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input 
+                            type="checkbox" 
+                            name="intereses" 
+                            value="lectura"
+                            aria-label="Interés en Lectura">
+                        <span>Lectura</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input 
+                            type="checkbox" 
+                            name="intereses" 
+                            value="deporte"
+                            aria-label="Interés en Deporte">
+                        <span>Deporte</span>
+                    </label>
+                </div>
+            </fieldset>
+            
+            <button type="submit" class="btn-submit">Registrarse</button>
+            <p class="form-footer">Al registrarte aceptas nuestros términos y condiciones</p>
+        </form>
+    </main>
+
+    <script>
+        const form = document.getElementById('formulario-registro');
+        const textarea = document.getElementById('descripcion');
+        const charCount = document.getElementById('char-count');
+
+        // Contador de caracteres en textarea
+        textarea.addEventListener('input', (e) => {
+            charCount.textContent = e.target.value.length;
+        });
+
+        // Validación del formulario
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+
+            // Validar nombre
+            const nombre = document.getElementById('nombre');
+            if (nombre.value.trim().length < 2) {
+                document.getElementById('nombre-error').textContent = 'El nombre debe tener al menos 2 caracteres';
+                isValid = false;
+            } else {
+                document.getElementById('nombre-error').textContent = '';
+            }
+
+            // Validar apellido
+            const apellido = document.getElementById('apellido');
+            if (apellido.value.trim().length < 2) {
+                document.getElementById('apellido-error').textContent = 'El apellido debe tener al menos 2 caracteres';
+                isValid = false;
+            } else {
+                document.getElementById('apellido-error').textContent = '';
+            }
+
+            // Validar email
+            const email = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                document.getElementById('email-error').textContent = 'Por favor ingresa un email válido';
+                isValid = false;
+            } else {
+                document.getElementById('email-error').textContent = '';
+            }
+
+            // Validar contraseña
+            const password = document.getElementById('password');
+            if (password.value.length < 8) {
+                document.getElementById('password-error').textContent = 'La contraseña debe tener al menos 8 caracteres';
+                isValid = false;
+            } else {
+                document.getElementById('password-error').textContent = '';
+            }
+
+            if (isValid) {
+                alert('¡Formulario enviado correctamente!');
+                // Aquí iría el envío del formulario al servidor
+            }
+        });
+
+        // Validación en tiempo real
+        document.getElementById('nombre').addEventListener('blur', function() {
+            if (this.value.trim().length < 2) {
+                document.getElementById('nombre-error').textContent = 'Requerido (mínimo 2 caracteres)';
+            } else {
+                document.getElementById('nombre-error').textContent = '';
+            }
+        });
+
+        document.getElementById('apellido').addEventListener('blur', function() {
+            if (this.value.trim().length < 2) {
+                document.getElementById('apellido-error').textContent = 'Requerido (mínimo 2 caracteres)';
+            } else {
+                document.getElementById('apellido-error').textContent = '';
+            }
+        });
+
+        document.getElementById('email').addEventListener('blur', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.value)) {
+                document.getElementById('email-error').textContent = 'Email inválido';
+            } else {
+                document.getElementById('email-error').textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>
